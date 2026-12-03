@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+artifacts/
+.env
+.venv/
+*.key
+node_modules/
+dist/
+deploy_receipt.json
+deploy_tx.txt

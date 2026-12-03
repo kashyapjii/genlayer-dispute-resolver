@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GenLayer Dispute Court — evidence-based AI arbitration</title>
+    <meta name="description" content="Two parties stake GEN on a written agreement, submit evidence links, and GenLayer validators fetch the evidence and must agree on the ruling before the pot moves." />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="./logo.png" alt="" width="48" height="48" />
+        <div>
+          <h1>GenLayer Dispute Court</h1>
+          <p class="tag">Stake GEN on an agreement. Bring evidence. AI validators read it and must <b>agree on the ruling</b> before the pot moves.</p>
+        </div>
+      </div>
+      <div id="wallet" class="wallet"></div>
+    </header>
+
+    <main>
+      <section class="panel" id="how">
+        <ol class="steps">
+          <li><b>Open</b><span>The claimant writes the agreement, states the claim, names the other party and locks a stake.</span></li>
+          <li><b>Join</b><span>The respondent matches the stake and answers. The evidence window starts.</span></li>
+          <li><b>Evidence</b><span>Each side submits up to 3 public https links with a note, then marks itself done.</span></li>
+          <li><b>Ruling</b><span>Anyone triggers it. Every validator fetches the evidence and judges it against the agreement; the ruling stands only if they reach the <b>same outcome</b>.</span></li>
+          <li><b>Withdraw</b><span>The pot is credited by the ruling: claimant, respondent, a 25/50/75 split, or a refund if the evidence can't decide it.</span></li>
+        </ol>
+        <p class="small">Contract <a id="contract-link" target="_blank" rel="noopener"></a> on GenLayer studionet · test GEN only.</p>
+      </section>
+
+      <section>
+        <div class="list-head">
+          <h2>Disputes</h2>
+          <label class="small"><input type="checkbox" id="only-mine" /> mine only</label>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <div id="disputes"><p class="small">Loading disputes from studionet…</p></div>
+      </section>
+
+      <section class="panel" id="open-panel">
+        <h2>Open a dispute</h2>
+        <form id="open-form">
+          <label>Respondent address <span class="small">(the other party; they must join with the same stake)</span>
+            <div class="inline"><input name="respondent" required pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" />
+              <button type="button" id="use-other" class="ghost">Use the other demo party</button></div></label>
+          <label>Title <input name="title" maxlength="120" required placeholder="Logo delivered without the agreed coffee cup" /></label>
+          <label>Agreement terms <span class="small">(what both sides agreed, 20–3000 chars)</span>
+            <textarea name="terms" rows="4" minlength="20" maxlength="3000" required placeholder="Bob designs a logo for Alice's café. Delivery by 1 May as SVG. Must include the café name and a coffee cup. Price 50 GEN."></textarea></label>
+          <label>Your claim <span class="small">(10–1500 chars)</span>
+            <textarea name="claim" rows="3" minlength="10" maxlength="1500" required placeholder="The delivered logo has no coffee cup, so the agreement was not met."></textarea></label>
+          <div class="row">
+            <label>Stake per party (GEN) <input name="stake" type="number" min="0.0001" step="any" value="0.1" required /></label>
+            <label>Evidence window (minutes, ≥10) <input name="minutes" type="number" min="10" max="43200" step="1" value="60" required /></label>
+          </div>
+          <button type="submit">Lock stake &amp; open dispute</button>
+          <div class="status" id="open-status"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="small">
+      Built on <a href="https://genlayer.com" target="_blank" rel="noopener">GenLayer</a> ·
+      <a href="https://github.com/kashyapjii/genlayer-dispute-resolver" target="_blank" rel="noopener">source</a> · studionet test GEN only
+    </footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
