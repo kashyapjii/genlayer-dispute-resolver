@@ -1,0 +1,93 @@
+waitForTransactionReceipt({ status }) is deprecated; use waitUntil: 'decided' or waitUntil: 'finalized' instead.
+open ok 0x9792d1104438357e102d98595b29fae3498efcc918445d0d697e9bcc33016b72
+join ok 0x65e5f600ec945d81d69241072541062a555ce25e1da2850408da22568d37ef88
+evidence_claimant ok 0x0ac81b2c83af219c591c2cfc7ecde7616da6065b98567dc02643fe6b84859910
+evidence_respondent_1 ok 0xbd9027e7a7b55822632818e228f3969ef8ec01e1c54ee4485bfbcdcb029c05e3
+evidence_respondent_2 ok 0x48faad7bb6a161354e0dd245c3ba8ca43554b4a414503f3c05c853003f1fe9e3
+close_claimant ok 0xec7fcfbf407370deff37e30b2f503435a81d7a456f27e07c6a61d38892a83cd3
+close_respondent ok 0x94e042f3d392078e9fd0bcbbc75cfed4891a3547034beada8243cb98f4af5835
+ruling ok 0x771e1ab915442f39872af44460e0a48a1cb115d9fa522d880d297a1b6aaeff2e
+ruling {
+  outcome: 'CLAIMANT',
+  claimant_share: 100,
+  rationale: "The AGREEMENT explicitly required a 'Troubleshooting' section covering at least two common errors (requirement 3). Evidence E1 shows the delivered guide lacks this section entirely. Evidence E2 and E3 do not disprove the breach, as E2's claim of verbal approval is unsupported by reachable evidence, and E3 is unreachable.",
+  reachable: [ true, true, false ],
+  status: 'ruled'
+}
+withdraw_claimant ok 0x4c9358e909d60d75c4933d1ac530609f06298ac62d4c8c608ac1ccccec52295e
+{
+  "claimant": "0x677782B89Df3607D9139BdbA60fF5e4d375c9169",
+  "respondent": "0x45C8973F831299C8B6Fe41c9bB69b86202c55e10",
+  "txs": {
+    "open": {
+      "hash": "0x9792d1104438357e102d98595b29fae3498efcc918445d0d697e9bcc33016b72",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "join": {
+      "hash": "0x65e5f600ec945d81d69241072541062a555ce25e1da2850408da22568d37ef88",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "evidence_claimant": {
+      "hash": "0x0ac81b2c83af219c591c2cfc7ecde7616da6065b98567dc02643fe6b84859910",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "evidence_respondent_1": {
+      "hash": "0xbd9027e7a7b55822632818e228f3969ef8ec01e1c54ee4485bfbcdcb029c05e3",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "evidence_respondent_2": {
+      "hash": "0x48faad7bb6a161354e0dd245c3ba8ca43554b4a414503f3c05c853003f1fe9e3",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "close_claimant": {
+      "hash": "0xec7fcfbf407370deff37e30b2f503435a81d7a456f27e07c6a61d38892a83cd3",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "close_respondent": {
+      "hash": "0x94e042f3d392078e9fd0bcbbc75cfed4891a3547034beada8243cb98f4af5835",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "ruling": {
+      "hash": "0x771e1ab915442f39872af44460e0a48a1cb115d9fa522d880d297a1b6aaeff2e",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    },
+    "withdraw_claimant": {
+      "hash": "0x4c9358e909d60d75c4933d1ac530609f06298ac62d4c8c608ac1ccccec52295e",
+      "ok": true,
+      "exec": "FINISHED_WITH_RETURN",
+      "consensus": "MAJORITY_AGREE"
+    }
+  },
+  "disputeId": "0",
+  "ruling": {
+    "outcome": "CLAIMANT",
+    "claimant_share": 100,
+    "rationale": "The AGREEMENT explicitly required a 'Troubleshooting' section covering at least two common errors (requirement 3). Evidence E1 shows the delivered guide lacks this section entirely. Evidence E2 and E3 do not disprove the breach, as E2's claim of verbal approval is unsupported by reachable evidence, and E3 is unreachable.",
+    "reachable": [
+      true,
+      true,
+      false
+    ],
+    "status": "ruled"
+  },
+  "credit_claimant": "200000000000000000",
+  "credit_claimant_after": "0",
+  "credit_respondent": "0",
+  "credit_respondent_after": "0"
+}

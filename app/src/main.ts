@@ -89,7 +89,7 @@ async function renderWallet() {
       ${mode !== "metamask" ? `<button id="fund" class="ghost">Top up test GEN</button>` : ""}
       <button id="out" class="ghost">Disconnect</button>
     </div><div class="status" id="wallet-status"></div>
-    <span class="small">Withdrawn GEN reaches your balance when the tx finalizes (a few minutes on studionet).</span>`;
+    <span class="small">Each write pays a small studionet fee in test GEN. Withdrawn GEN reaches your balance when the tx finalizes (a few minutes).</span>`;
   $("#out").onclick = () => { me = ""; writer = null; mode = ""; localStorage.removeItem(LAST); renderWallet(); loadDisputes(); };
   if (other) $("#sw").onclick = () => useDemo(other).catch(err);
   if (mode !== "metamask") $("#fund").onclick = async () => { await fund(me); renderWallet(); };
@@ -109,7 +109,7 @@ async function run(el: HTMLElement, label: string, fn: (cb: (h: string) => void)
   const locked = Array.from(document.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
   locked.forEach((b) => (b.disabled = true));
   el.className = "status";
-  el.innerHTML = `${label}… waiting for signature`;
+  el.innerHTML = mode === "metamask" ? `${label}… confirm in MetaMask` : `${label}… signing with the demo key`;
   try {
     const r = await fn((h) =>
       (el.innerHTML = `${label}… tx ${txLink(h)} sent, waiting for validator consensus${slow ? " — every validator is fetching the evidence and judging it, this takes a few minutes" : ""}`));
@@ -141,7 +141,12 @@ async function loadDisputes() {
   const box = $("#disputes");
   let list: D.Dispute[];
   try {
-    list = await D.listDisputes(reader);
+    try {
+      list = await D.listDisputes(reader);
+    } catch {
+      await new Promise((r) => setTimeout(r, 2500)); // studionet reads can fail transiently
+      list = await D.listDisputes(reader);
+    }
   } catch (e) {
     box.innerHTML = `<p class="status err">Could not read the contract: ${esc(String((e as Error).message ?? e))}</p>`;
     return;

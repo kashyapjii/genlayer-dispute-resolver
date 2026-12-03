@@ -17,7 +17,7 @@ main { padding: 24px clamp(16px, 4vw, 48px); max-width: 1100px; margin: 0 auto; 
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .steps { margin: 0 0 10px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; counter-reset: s; }
 .steps li { background: #0f131b; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; font-size: .88rem; counter-increment: s; }
-.steps li b::before { content: counter(s) ". "; color: var(--acc); }
+.steps li > b::before { content: counter(s) ". "; color: var(--acc); }
 .steps li span { color: var(--mut); }
 .small { font-size: .85rem; color: var(--mut); }
 form { display: grid; gap: 10px; }
